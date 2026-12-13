@@ -1,0 +1,21 @@
+case_id,utterance,label,source
+S01,"I feel sad and empty most evenings",sadness,synthetic_demo
+S02,"I am worried about my exams and feel nervous",anxiety,synthetic_demo
+S03,"The workload is too much and I feel overwhelmed",stress,synthetic_demo
+S04,"I feel lonely even when people are around",loneliness,synthetic_demo
+S05,"I feel calm and grateful today",positive,synthetic_demo
+S06,"I have been crying and feeling low",sadness,synthetic_demo
+S07,"I keep overthinking and feel restless",anxiety,synthetic_demo
+S08,"I am exhausted because of the pressure at work",stress,synthetic_demo
+S09,"I feel isolated and left out",loneliness,synthetic_demo
+S10,"I feel hopeful and supported by my friend",positive,synthetic_demo
+S11,"I feel unhappy and worthless",sadness,synthetic_demo
+S12,"I am scared about what might happen",anxiety,synthetic_demo
+S13,"I cannot cope with all these deadlines",stress,synthetic_demo
+S14,"Nobody understands me and I feel alone",loneliness,synthetic_demo
+S15,"I feel relaxed and motivated",positive,synthetic_demo
+S16,"I am upset and miserable",sadness,synthetic_demo
+S17,"I feel tense and uneasy before meetings",anxiety,synthetic_demo
+S18,"I think I am burnt out from too much work",stress,synthetic_demo
+S19,"I feel disconnected from everyone",loneliness,synthetic_demo
+S20,"I feel peaceful and proud of my progress",positive,synthetic_demo

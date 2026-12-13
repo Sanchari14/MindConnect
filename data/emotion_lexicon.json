@@ -1,0 +1,7 @@
+{
+  "sadness": ["sad", "unhappy", "hopeless", "empty", "crying", "down", "worthless", "depressed", "upset", "miserable", "heartbroken", "low"],
+  "anxiety": ["anxious", "worried", "nervous", "panic", "scared", "afraid", "fear", "overthinking", "restless", "uneasy", "tense"],
+  "stress": ["stress", "stressed", "pressure", "overwhelmed", "exhausted", "burnt out", "burnout", "deadline", "too much", "can't cope", "cannot cope"],
+  "loneliness": ["lonely", "alone", "isolated", "no one understands", "nobody cares", "left out", "disconnected"],
+  "positive": ["happy", "calm", "grateful", "hopeful", "better", "supported", "relaxed", "confident", "peaceful", "motivated", "proud"]
+}

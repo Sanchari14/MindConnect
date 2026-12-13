@@ -1,0 +1,2722 @@
+
+/* =====================================================
+   MINDCONNECT
+   Cozy Lavender Journal Theme
+   ===================================================== */
+
+/* -------------------------
+   1. ROOT VARIABLES
+-------------------------- */
+
+:root {
+    --lavender: #9885b7;
+    --lavender-dark: #796691;
+    --lavender-deep: #65547e;
+    --lavender-light: #e9e2f0;
+    --lavender-pale: #f2edf6;
+
+    --cream: #fbf8f4;
+    --paper: #fffdfb;
+    --paper-dark: #f4eee9;
+
+    --rose: #d8b8c8;
+    --rose-light: #f4e8ed;
+
+    --sage: #b9c5b0;
+    --sage-light: #edf1e9;
+
+    --text: #48404f;
+    --text-soft: #766d7d;
+    --text-muted: #a49ba8;
+
+    --border: #eee7ee;
+    --shadow: 0 12px 40px rgba(91, 72, 112, 0.07);
+
+    --radius-small: 12px;
+    --radius-medium: 20px;
+    --radius-large: 28px;
+    --radius-xl: 36px;
+
+    --font: "Nunito", "Segoe UI", sans-serif;
+}
+
+
+/* -------------------------
+   2. GLOBAL
+-------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font);
+    color: var(--text);
+    background:
+        radial-gradient(
+            circle at 10% 5%,
+            rgba(225, 213, 237, 0.45),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 95% 45%,
+            rgba(242, 225, 232, 0.38),
+            transparent 35%
+        ),
+        var(--cream);
+
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(152, 133, 183, 0.3);
+    outline-offset: 3px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.app-shell {
+    width: min(1440px, 100%);
+    margin: auto;
+    padding: 0 6%;
+}
+
+
+/* -------------------------
+   3. TOP NAVIGATION
+-------------------------- */
+
+.topbar {
+    height: 94px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(152, 133, 183, 0.12);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--lavender-light);
+    color: var(--lavender-dark);
+    font-size: 25px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 850;
+    letter-spacing: -0.8px;
+    color: var(--lavender-deep);
+}
+
+.brand-subtitle {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.privacy-indicator {
+    font-size: 12px;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.privacy-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #91ae8d;
+}
+
+.icon-button {
+    border: 1px solid var(--border);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--lavender-dark);
+    font-size: 19px;
+    transition: 0.2s ease;
+}
+
+.icon-button:hover {
+    background: var(--lavender-light);
+    transform: rotate(-10deg);
+}
+
+
+/* -------------------------
+   4. WELCOME SECTION
+-------------------------- */
+
+.welcome-screen {
+    padding: 64px 0 75px;
+}
+
+.welcome-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 70px;
+    align-items: center;
+    min-height: 490px;
+}
+
+.eyebrow,
+.section-kicker {
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    color: var(--lavender-dark);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.eyebrow span {
+    font-size: 19px;
+}
+
+.welcome-copy h1 {
+    font-size: clamp(43px, 5.4vw, 68px);
+    line-height: 1.13;
+    font-weight: 850;
+    letter-spacing: -2.8px;
+    color: #55495f;
+}
+
+.welcome-copy h1 span {
+    color: var(--lavender);
+    font-family: Georgia, serif;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.welcome-description {
+    max-width: 520px;
+    margin-top: 23px;
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.welcome-points {
+    display: grid;
+    gap: 14px;
+    margin-top: 27px;
+}
+
+.welcome-point {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #716777;
+}
+
+.point-icon {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--lavender-dark);
+    background: var(--lavender-light);
+    font-size: 15px;
+}
+
+.welcome-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 30px;
+    padding: 12px 16px;
+    background: rgba(232, 224, 240, 0.45);
+    border-radius: 14px;
+    color: #776b82;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.welcome-note span {
+    font-size: 17px;
+}
+
+
+/* -------------------------
+   5. WELCOME ILLUSTRATION
+-------------------------- */
+
+.welcome-art {
+    position: relative;
+    min-height: 430px;
+    display: grid;
+    place-items: center;
+}
+
+.art-card {
+    width: min(390px, 100%);
+    height: 390px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 190px 190px 32px 32px;
+    background:
+        linear-gradient(
+            165deg,
+            #eee6f2 0%,
+            #e7dced 45%,
+            #d8cbdc 100%
+        );
+    box-shadow: 0 25px 65px rgba(113, 91, 134, 0.13);
+}
+
+.art-sun {
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: #f5e6c8;
+    top: 58px;
+    right: 75px;
+    opacity: 0.9;
+}
+
+.art-cloud {
+    position: absolute;
+    width: 75px;
+    height: 21px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.art-cloud::before,
+.art-cloud::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.art-cloud::before {
+    width: 30px;
+    height: 30px;
+    left: 12px;
+    top: -12px;
+}
+
+.art-cloud::after {
+    width: 23px;
+    height: 23px;
+    right: 13px;
+    top: -8px;
+}
+
+.cloud-one {
+    top: 110px;
+    left: 45px;
+}
+
+.cloud-two {
+    top: 160px;
+    right: 25px;
+    transform: scale(0.7);
+}
+
+.art-hill {
+    position: absolute;
+    bottom: -95px;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+    width: 470px;
+    height: 245px;
+    background: #b9b0c7;
+    left: -90px;
+    transform: rotate(-8deg);
+}
+
+.hill-front {
+    width: 440px;
+    height: 200px;
+    background: #a8b7a6;
+    right: -135px;
+    bottom: -95px;
+    transform: rotate(10deg);
+}
+
+.art-flower {
+    position: absolute;
+    z-index: 2;
+    color: #f8e7e9;
+    font-size: 32px;
+    text-shadow: 0 3px 10px rgba(90, 75, 100, 0.13);
+}
+
+.flower-one {
+    left: 35px;
+    bottom: 76px;
+    transform: rotate(-18deg);
+}
+
+.flower-two {
+    right: 45px;
+    bottom: 115px;
+    font-size: 25px;
+}
+
+.flower-three {
+    right: 100px;
+    bottom: 45px;
+    font-size: 20px;
+}
+
+.art-quote {
+    position: absolute;
+    z-index: 3;
+    left: 42px;
+    top: 195px;
+    color: #fffaf8;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    line-height: 1.45;
+    font-style: italic;
+    text-shadow: 0 2px 10px rgba(75, 65, 85, 0.18);
+}
+
+.quote-mark {
+    display: block;
+    font-size: 42px;
+    height: 35px;
+}
+
+.quote-flower {
+    font-size: 16px;
+    margin-left: 7px;
+}
+
+.art-decoration {
+    position: absolute;
+    border: 1px solid rgba(152, 133, 183, 0.25);
+    border-radius: 50%;
+}
+
+.art-decoration-one {
+    width: 420px;
+    height: 420px;
+}
+
+.art-decoration-two {
+    width: 460px;
+    height: 460px;
+}
+
+.floating-note {
+    position: absolute;
+    z-index: 5;
+    padding: 12px 17px;
+    background: rgba(255, 253, 251, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow);
+    border-radius: 14px;
+    color: #756b80;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.note-one {
+    left: -3px;
+    top: 78px;
+}
+
+.note-one span {
+    color: #c18da6;
+    margin-right: 5px;
+}
+
+.note-two {
+    right: -4px;
+    bottom: 70px;
+}
+
+
+/* -------------------------
+   6. PROFILE CARD
+-------------------------- */
+
+.profile-card {
+    width: min(750px, 100%);
+    margin: 35px auto 0;
+    padding: 38px 42px;
+    background: var(--paper);
+    border: 1px solid rgba(226, 216, 231, 0.8);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+}
+
+.profile-heading {
+    margin-bottom: 29px;
+}
+
+.profile-heading h2 {
+    margin-top: 8px;
+    font-size: 25px;
+    letter-spacing: -0.6px;
+    color: #564a61;
+}
+
+.profile-heading p {
+    margin-top: 8px;
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group > label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #5e5367;
+}
+
+.optional-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-left: 5px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid #e9e1ec;
+    border-radius: 13px;
+    background: #fcfafc;
+    color: var(--text);
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--lavender);
+    background: #fff;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(152, 133, 183, 0.1);
+}
+
+.form-group input::placeholder {
+    color: #b8afbc;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 7px;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.storage-group {
+    margin-top: 4px;
+}
+
+.storage-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.storage-option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.storage-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.storage-option-content {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    height: 100%;
+    padding: 16px 13px;
+    background: #fcfafc;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: 0.2s ease;
+}
+
+.storage-option input:checked + .storage-option-content {
+    background: var(--lavender-pale);
+    border-color: #b9a8cc;
+    box-shadow: 0 0 0 2px rgba(152, 133, 183, 0.08);
+}
+
+.storage-icon {
+    font-size: 22px;
+    color: var(--lavender-dark);
+}
+
+.storage-option-content strong {
+    display: block;
+    font-size: 12px;
+    color: #5d5267;
+}
+
+.storage-option-content small {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--text-soft);
+}
+
+.privacy-explanation {
+    margin-top: 11px;
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.consent-group {
+    margin: 24px 0;
+}
+
+.consent-option {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 11px;
+    color: var(--text-soft);
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+.consent-option input {
+    accent-color: var(--lavender);
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 50px;
+    padding: 0 23px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #a492bf,
+        #81709e
+    );
+    box-shadow: 0 8px 20px rgba(129, 112, 158, 0.22);
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.25s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(129, 112, 158, 0.28);
+}
+
+.primary-button span {
+    font-size: 19px;
+}
+
+#profileForm > .primary-button {
+    width: 100%;
+}
+
+.form-error {
+    margin: 10px 0;
+    font-size: 12px;
+    color: #b55d6b;
+}
+
+.profile-footer {
+    margin-top: 21px;
+    text-align: center;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.profile-footer span {
+    color: #c18da6;
+}
+
+
+/* -------------------------
+   7. CHAT SCREEN
+-------------------------- */
+
+.chat-screen {
+    padding: 48px 0 65px;
+}
+
+.journal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 28px;
+    align-items: start;
+}
+
+.journal-main {
+    min-width: 0;
+}
+
+.journal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.journal-heading h1 {
+    margin-top: 7px;
+    font-size: 32px;
+    letter-spacing: -1px;
+    color: #564a61;
+}
+
+.journal-heading p {
+    margin-top: 5px;
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+.text-button {
+    border: none;
+    background: transparent;
+    color: var(--lavender-dark);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px;
+}
+
+.text-button:hover {
+    color: var(--lavender-deep);
+    text-decoration: underline;
+}
+
+.session-progress-card {
+    margin-bottom: 18px;
+    padding: 17px 21px;
+    border-radius: 17px;
+    background: rgba(233, 226, 240, 0.62);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--lavender-dark);
+    letter-spacing: 0.5px;
+    margin-bottom: 11px;
+}
+
+.progress-info span:last-child {
+    color: #8b8093;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.progress-track {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 8%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #b8a5d0,
+        #87729e
+    );
+    transition: width 0.5s ease;
+}
+
+
+/* -------------------------
+   8. CONVERSATION CARD
+-------------------------- */
+
+.conversation-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.conversation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 23px;
+    border-bottom: 1px solid #f0eaf0;
+}
+
+.conversation-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.conversation-flower {
+    width: 39px;
+    height: 39px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--lavender-light);
+    color: var(--lavender-dark);
+    font-size: 22px;
+}
+
+.conversation-title strong {
+    display: block;
+    font-size: 13px;
+    color: #5d5267;
+}
+
+.conversation-title small {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.conversation-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: #84947e;
+}
+
+.conversation-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #98b08e;
+}
+
+
+/* -------------------------
+   9. MESSAGES
+-------------------------- */
+
+.messages {
+    height: 470px;
+    overflow-y: auto;
+    padding: 27px 23px;
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    scroll-behavior: smooth;
+}
+
+.messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+    background: #ddd3e5;
+    border-radius: 20px;
+}
+
+.welcome-message,
+.message-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    max-width: 91%;
+    animation: messageAppear 0.3s ease;
+}
+
+.message-row.user-message {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    flex-shrink: 0;
+    width: 33px;
+    height: 33px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--lavender-light);
+    color: var(--lavender-dark);
+    font-size: 17px;
+}
+
+.user-message .message-avatar {
+    background: var(--sage-light);
+    color: #768c70;
+}
+
+.message-content {
+    min-width: 0;
+}
+
+.message-author {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+.user-message .message-author {
+    text-align: right;
+}
+
+.message-bubble {
+    padding: 14px 17px;
+    border-radius: 5px 17px 17px 17px;
+    font-size: 13px;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.assistant-bubble {
+    background: #f2edf5;
+    color: #62566c;
+}
+
+.user-bubble {
+    background: #eaf0e6;
+    color: #56664f;
+    border-radius: 17px 5px 17px 17px;
+}
+
+.user-message .message-content {
+    text-align: right;
+}
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 25px 18px;
+    color: var(--text-muted);
+}
+
+.typing-indicator span {
+    width: 6px;
+    height: 6px;
+    background: #a998bb;
+    border-radius: 50%;
+    animation: typingBounce 1s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.typing-indicator small {
+    margin-left: 6px;
+    font-size: 10px;
+}
+
+
+/* -------------------------
+   10. CHAT INPUT
+-------------------------- */
+
+.chat-input-area {
+    margin: 0 20px;
+    padding: 9px 10px 9px 15px;
+    min-height: 61px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e9e0ed;
+    border-radius: 17px;
+    background: #fcfafc;
+    transition: 0.2s ease;
+}
+
+.chat-input-area:focus-within {
+    border-color: #b7a5ca;
+    box-shadow: 0 0 0 4px rgba(152, 133, 183, 0.09);
+}
+
+.input-decoration {
+    color: #a694bd;
+    font-size: 18px;
+}
+
+.chat-input-area textarea {
+    width: 100%;
+    resize: none;
+    max-height: 110px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.7;
+    padding: 7px 0;
+}
+
+.chat-input-area textarea::placeholder {
+    color: #b5abbc;
+}
+
+.send-button {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 13px;
+    background: var(--lavender);
+    color: white;
+    font-size: 21px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.send-button:hover {
+    background: var(--lavender-dark);
+    transform: translateY(-2px);
+}
+
+.chat-disclaimer {
+    margin: 14px 20px 18px;
+    text-align: center;
+    font-size: 9px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.journal-footer {
+    margin-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.footer-heart {
+    color: #c18da6;
+    margin-right: 5px;
+}
+
+
+/* -------------------------
+   11. SIDEBAR
+-------------------------- */
+
+.journal-sidebar {
+    display: grid;
+    gap: 16px;
+}
+
+.sidebar-card {
+    padding: 21px;
+    border-radius: 21px;
+    background: rgba(255, 253, 251, 0.92);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(91, 72, 112, 0.04);
+}
+
+.sidebar-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+    color: var(--lavender-dark);
+}
+
+.sidebar-card-heading span:last-child {
+    font-size: 16px;
+}
+
+.user-profile-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 19px 0 16px;
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--lavender-light);
+    color: var(--lavender-dark);
+    font-size: 23px;
+}
+
+.user-profile-display strong {
+    display: block;
+    font-size: 13px;
+    color: #5e5267;
+}
+
+.user-profile-display small {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.user-profile-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.insights-card h3,
+.history-card h3,
+.safety-card h3 {
+    margin-top: 16px;
+    font-size: 16px;
+    color: #5b4e65;
+}
+
+.sidebar-description,
+.safety-card p {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text-soft);
+    line-height: 1.8;
+}
+
+.indicator-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.indicator-chip {
+    display: inline-flex;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: var(--lavender-pale);
+    color: #76658b;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.empty-insight,
+.empty-history {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    padding: 12px 0;
+}
+
+.insight-footnote {
+    margin-top: 16px;
+    font-size: 9px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.history-item {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #f8f4f9;
+    font-size: 10px;
+    color: var(--text-soft);
+}
+
+.history-item strong {
+    display: block;
+    color: #675b72;
+    font-size: 11px;
+}
+
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 15px;
+    border: 1px solid #e5dbea;
+    border-radius: 12px;
+    background: white;
+    color: var(--lavender-dark);
+    font-size: 11px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.secondary-button:hover {
+    background: var(--lavender-pale);
+    border-color: #c7b7d6;
+}
+
+.history-card .secondary-button {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.safety-card {
+    background: linear-gradient(
+        145deg,
+        #f0ebf5,
+        #f8f3f3
+    );
+}
+
+.safety-icon {
+    font-size: 24px;
+    color: var(--lavender-dark);
+}
+
+.delete-button {
+    margin-top: 16px;
+    border: none;
+    background: transparent;
+    color: #ad7180;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.delete-button:hover {
+    text-decoration: underline;
+}
+
+
+/* -------------------------
+   12. REPORT SCREEN
+-------------------------- */
+
+.report-screen {
+    padding: 55px 0 75px;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.report-header h1 {
+    margin-top: 8px;
+    font-size: 35px;
+    color: #55495f;
+    letter-spacing: -1px;
+}
+
+.report-header p {
+    margin-top: 7px;
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+.report-content {
+    display: grid;
+    gap: 22px;
+}
+
+.report-loading {
+    padding: 40px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    color: var(--text-soft);
+    text-align: center;
+}
+
+.report-panel {
+    padding: 25px;
+    border-radius: 23px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.report-panel h2 {
+    font-size: 19px;
+    color: #5b4e65;
+    margin-bottom: 12px;
+}
+
+.report-panel p {
+    font-size: 12px;
+    color: var(--text-soft);
+    line-height: 1.8;
+}
+
+.report-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.report-stat {
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--lavender-pale);
+}
+
+.report-stat strong {
+    display: block;
+    font-size: 25px;
+    color: var(--lavender-dark);
+}
+
+.report-stat span {
+    font-size: 10px;
+    color: var(--text-soft);
+}
+
+.report-observation {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 15px;
+    background: #faf7fb;
+}
+
+.report-observation strong {
+    font-size: 13px;
+    color: #675a73;
+}
+
+.report-observation p {
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.report-bar-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 30px;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.report-bar-label {
+    font-size: 11px;
+    color: var(--text-soft);
+}
+
+.report-bar-track {
+    height: 9px;
+    border-radius: 20px;
+    background: #eee9f1;
+    overflow: hidden;
+}
+
+.report-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #c2afd6,
+        #8e7aa8
+    );
+}
+
+.report-bar-value {
+    font-size: 11px;
+    color: var(--lavender-dark);
+    text-align: right;
+}
+
+.report-disclaimer {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: #f1eee7;
+    color: #857a6e;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.report-disclaimer span {
+    margin-right: 7px;
+    color: #b18a9a;
+}
+
+.report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+
+/* -------------------------
+   13. FOOTER
+-------------------------- */
+
+.app-footer {
+    padding: 28px 0;
+    border-top: 1px solid rgba(152, 133, 183, 0.15);
+    text-align: center;
+}
+
+.footer-brand {
+    color: var(--lavender-dark);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.footer-brand span {
+    color: #bd96ad;
+}
+
+.app-footer p {
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.footer-copyright {
+    display: block;
+    margin-top: 8px;
+    color: #b4abb8;
+    font-size: 9px;
+}
+
+
+/* -------------------------
+   14. ANIMATIONS
+-------------------------- */
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes typingBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+
+/* -------------------------
+   15. RESPONSIVE DESIGN
+-------------------------- */
+
+@media (max-width: 1000px) {
+
+    .app-shell {
+        padding: 0 4%;
+    }
+
+    .welcome-layout {
+        gap: 25px;
+    }
+
+    .journal-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-sidebar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome-art {
+        min-height: 370px;
+    }
+
+    .art-card {
+        width: 320px;
+        height: 350px;
+    }
+
+    .art-quote {
+        top: 180px;
+    }
+
+}
+
+@media (max-width: 680px) {
+
+    .app-shell {
+        padding: 0 5%;
+    }
+
+    .topbar {
+        height: 75px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .privacy-indicator {
+        display: none;
+    }
+
+    .welcome-screen {
+        padding-top: 38px;
+    }
+
+    .welcome-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .welcome-copy h1 {
+        font-size: 47px;
+    }
+
+    .welcome-description {
+        font-size: 13px;
+    }
+
+    .welcome-art {
+        min-height: 340px;
+    }
+
+    .art-card {
+        width: 285px;
+        height: 320px;
+    }
+
+    .art-quote {
+        top: 155px;
+        left: 32px;
+        font-size: 21px;
+    }
+
+    .art-sun {
+        width: 85px;
+        height: 85px;
+    }
+
+    .floating-note {
+        font-size: 9px;
+        padding: 9px 12px;
+    }
+
+    .note-one {
+        left: -4px;
+    }
+
+    .note-two {
+        right: -4px;
+    }
+
+    .profile-card {
+        padding: 25px 19px;
+        margin-top: 25px;
+    }
+
+    .profile-heading h2 {
+        font-size: 21px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .storage-options {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-screen {
+        padding-top: 30px;
+    }
+
+    .journal-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .journal-heading h1 {
+        font-size: 27px;
+    }
+
+    .conversation-top {
+        padding: 15px;
+    }
+
+    .messages {
+        height: 420px;
+        padding: 20px 14px;
+    }
+
+    .welcome-message,
+    .message-row {
+        max-width: 100%;
+    }
+
+    .message-bubble {
+        font-size: 12px;
+    }
+
+    .chat-input-area {
+        margin: 0 12px;
+    }
+
+    .chat-disclaimer {
+        margin: 12px;
+    }
+
+    .journal-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .journal-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .report-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .report-header h1 {
+        font-size: 29px;
+    }
+
+    .report-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-bar-row {
+        grid-template-columns: 85px 1fr 25px;
+    }
+
+    .report-actions {
+        flex-direction: column;
+    }
+
+    .report-actions button {
+        width: 100%;
+    }
+
+    .app-footer {
+        margin-top: 20px;
+    }
+
+}
+
+
+/* -------------------------
+   16. DARK MODE FOUNDATION
+-------------------------- */
+
+body.dark-mode {
+    --cream: #24212b;
+    --paper: #302b38;
+    --paper-dark: #393342;
+
+    --text: #eee7f1;
+    --text-soft: #c0b5c9;
+    --text-muted: #a399ad;
+
+    --border: #484052;
+    --lavender-pale: #40364b;
+    --lavender-light: #463b53;
+}
+
+body.dark-mode .topbar,
+body.dark-mode .app-footer {
+    border-color: var(--border);
+}
+
+body.dark-mode .profile-card,
+body.dark-mode .conversation-card,
+body.dark-mode .sidebar-card,
+body.dark-mode .report-panel {
+    background: var(--paper);
+    border-color: var(--border);
+}
+
+body.dark-mode .welcome-copy h1,
+body.dark-mode .profile-heading h2,
+body.dark-mode .journal-heading h1,
+body.dark-mode .report-header h1,
+body.dark-mode .sidebar-card h3 {
+    color: #e7ddef;
+}
+
+body.dark-mode .assistant-bubble {
+    background: #40384a;
+    color: #eee6f1;
+}
+
+body.dark-mode .user-bubble {
+    background: #384339;
+    color: #e4ece0;
+}
+
+body.dark-mode .chat-input-area,
+body.dark-mode .form-group input {
+    background: #292531;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.dark-mode .storage-option-content,
+body.dark-mode .history-item {
+    background: #393342;
+    border-color: var(--border);
+}
+
+body.dark-mode .session-progress-card {
+    background: #3c3348;
+}
+
+body.dark-mode .report-disclaimer {
+    background: #403a35;
+    color: #d4c8ba;
+}
+
+body.dark-mode .secondary-button {
+    background: #393342;
+    border-color: var(--border);
+    color: #d6c5e7;
+}
+
+/* Safety message */
+.safety-message {
+    margin: 12px 20px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    background: #f8edf0;
+    border: 1px solid #ead2d9;
+    color: #946271;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Evidence inside reports */
+.evidence-text {
+    margin-top: 8px;
+    padding: 10px 13px;
+    border-left: 3px solid #b9a8cc;
+    background: #f5f0f7;
+    border-radius: 5px;
+    color: #756b7d !important;
+    font-style: italic;
+    overflow-wrap: anywhere;
+}
+/* =====================================================
+   MINDCONNECT ACCESSIBILITY UPGRADE
+   Better readability, high contrast and age adaptation
+   ===================================================== */
+
+/* 1. IMPROVED DEFAULT READABILITY */
+
+:root {
+    --text: #332d3b;
+    --text-soft: #51495b;
+    --text-muted: #62596b;
+    --border: #d8cde0;
+}
+
+body {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #332d3b;
+}
+
+/* Improve small text visibility */
+
+.brand-subtitle,
+.privacy-indicator,
+.eyebrow,
+.section-kicker,
+.optional-label,
+.form-group small,
+.privacy-explanation,
+.profile-footer,
+.message-author,
+.conversation-title small,
+.typing-indicator small,
+.chat-disclaimer,
+.footer-copyright {
+    color: #62596b;
+    font-size: 13px;
+}
+
+/* 2. PROFILE AND FORM READABILITY */
+
+.profile-heading p,
+.form-group > label,
+.form-group input,
+.consent-option,
+.storage-option-content strong,
+.storage-option-content small,
+.privacy-explanation {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    min-height: 54px;
+    font-size: 17px;
+    border: 2px solid #c9bdd5;
+}
+
+.form-group input::placeholder {
+    color: #716779;
+    opacity: 1;
+}
+
+/* 3. BUTTON ACCESSIBILITY */
+
+.primary-button,
+.secondary-button,
+.text-button,
+.delete-button {
+    font-size: 16px;
+    min-height: 48px;
+}
+
+.icon-button {
+    width: 46px;
+    height: 46px;
+}
+
+/* 4. CHAT READABILITY */
+
+.message-bubble {
+    font-size: 18px;
+    line-height: 1.7;
+    padding: 16px 19px;
+}
+
+.chat-input-area {
+    min-height: 66px;
+}
+
+.chat-input-area textarea {
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.send-button {
+    width: 48px;
+    height: 48px;
+}
+
+.chat-disclaimer {
+    font-size: 13px;
+}
+
+/* 5. SIDEBAR READABILITY */
+
+.sidebar-card-heading {
+    font-size: 13px;
+    letter-spacing: 0.8px;
+}
+
+.sidebar-description,
+.safety-card p,
+.user-profile-display small,
+.user-profile-footer,
+.indicator-chip,
+.empty-insight,
+.empty-history,
+.history-item,
+.history-item strong,
+.insight-footnote {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* 6. REPORT READABILITY */
+
+.report-panel p,
+.report-observation p,
+.report-observation strong,
+.report-bar-label,
+.report-bar-value,
+.report-stat span,
+.report-disclaimer {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.evidence-text {
+    color: #44394d !important;
+    font-size: 16px;
+    line-height: 1.7;
+    background: #eee7f3;
+}
+
+.safety-message {
+    color: #633b49;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* 7. CLEARER FOCUS AND KEYBOARD NAVIGATION */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.storage-option:focus-within {
+    outline: 3px solid #62477e;
+    outline-offset: 4px;
+}
+
+/* 8. AGE ADAPTATION
+   JavaScript will apply these body attributes
+   after the user's age is entered.
+*/
+
+/* CHILDREN: 6–12 YEARS */
+
+body[data-age-group="child"] {
+    font-size: 19px;
+}
+
+body[data-age-group="child"] .message-bubble {
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+body[data-age-group="child"] .chat-input-area textarea {
+    font-size: 20px;
+}
+
+body[data-age-group="child"] button,
+body[data-age-group="child"] .primary-button,
+body[data-age-group="child"] .secondary-button {
+    font-size: 18px;
+    min-height: 52px;
+}
+
+body[data-age-group="child"] .journal-heading h1 {
+    font-size: 34px;
+}
+
+/* TEENAGERS: 13–17 YEARS */
+
+body[data-age-group="teen"] .message-bubble {
+    font-size: 19px;
+}
+
+body[data-age-group="teen"] .chat-input-area textarea {
+    font-size: 18px;
+}
+
+/* ADULTS: 18–59 YEARS */
+
+body[data-age-group="adult"] .message-bubble {
+    font-size: 18px;
+}
+
+body[data-age-group="adult"] .chat-input-area textarea {
+    font-size: 18px;
+}
+
+/* OLDER ADULTS: 60+ YEARS */
+
+body[data-age-group="older"] {
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+body[data-age-group="older"] .message-bubble {
+    font-size: 23px;
+    line-height: 1.75;
+    padding: 19px 21px;
+}
+
+body[data-age-group="older"] .chat-input-area textarea {
+    font-size: 22px;
+}
+
+body[data-age-group="older"] button,
+body[data-age-group="older"] .primary-button,
+body[data-age-group="older"] .secondary-button {
+    font-size: 20px;
+    min-height: 56px;
+}
+
+body[data-age-group="older"] .sidebar-description,
+body[data-age-group="older"] .safety-card p,
+body[data-age-group="older"] .report-panel p {
+    font-size: 18px;
+    line-height: 1.75;
+}
+
+/* 9. HIGH CONTRAST MODE */
+
+body.high-contrast {
+    --text: #211b27;
+    --text-soft: #39313f;
+    --text-muted: #49404f;
+    --border: #a99bb5;
+}
+
+body.high-contrast .assistant-bubble {
+    background: #e9e0f0;
+    color: #241b2d;
+}
+
+body.high-contrast .user-bubble {
+    background: #e1eadc;
+    color: #263522;
+}
+
+body.high-contrast .welcome-description,
+body.high-contrast .welcome-point,
+body.high-contrast .welcome-note,
+body.high-contrast .sidebar-description,
+body.high-contrast .report-panel p {
+    color: #39313f;
+}
+
+body.high-contrast .form-group input {
+    border: 2px solid #776583;
+}
+
+body.high-contrast .indicator-chip {
+    background: #e5d9ef;
+    color: #382647;
+}
+
+/* 10. DARK MODE READABILITY */
+
+body.dark-mode {
+    --text: #f5eff8;
+    --text-soft: #e0d6e8;
+    --text-muted: #c6b9d0;
+    --border: #63566e;
+}
+
+body.dark-mode .message-bubble {
+    color: #f5eff8;
+}
+
+/* The welcome/assistant bubble stays pale in dark mode, so keep its text dark.
+   This selector appears after the generic message rule to win the cascade. */
+body.dark-mode .assistant-bubble {
+    background: #eee6f3;
+    color: #30263a;
+}
+
+body.dark-mode .evidence-text {
+    background: #40384a;
+    color: #f1eaf5 !important;
+}
+
+body.dark-mode .safety-message {
+    background: #49353e;
+    border-color: #785361;
+    color: #ffe5ed;
+}
+
+body.dark-mode .welcome-description,
+body.dark-mode .welcome-point,
+body.dark-mode .sidebar-description,
+body.dark-mode .report-panel p {
+    color: #e0d6e8;
+}
+
+/* 11. MOBILE ACCESSIBILITY */
+
+@media (max-width: 680px) {
+    body {
+        font-size: 17px;
+    }
+
+    .message-bubble {
+        font-size: 17px;
+    }
+
+    .chat-input-area textarea {
+        font-size: 17px;
+    }
+
+    body[data-age-group="child"] .message-bubble {
+        font-size: 20px;
+    }
+
+    body[data-age-group="older"] .message-bubble {
+        font-size: 21px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+    }
+}
+
+/* 12. REDUCED MOTION SUPPORT */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* MindConnect language selection and preliminary report additions */
+.language-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color, #d9d1e8);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text-primary, #30283b);
+    font: inherit;
+    font-size: 1rem;
+}
+.language-group small {
+    display: block;
+    margin-top: 8px;
+    line-height: 1.55;
+}
+.report-outcome-label {
+    display: inline-block;
+    margin: 8px 0 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #f1eafa;
+    color: #49365f;
+    font-weight: 700;
+}
+.report-outcome-panel h3 {
+    margin: 18px 0 8px;
+}
+.report-outcome-panel ul {
+    padding-left: 22px;
+    line-height: 1.65;
+}
+body.high-contrast .language-group select {
+    border: 2px solid #4b3b61;
+    color: #21182d;
+}
+
+/* =========================================================
+   13. FINAL READABILITY AND VALIDATION REFINEMENTS
+   These overrides intentionally come last so they apply
+   consistently across the existing screens and components.
+========================================================= */
+
+/* Make the welcome quotation readable over the illustration. */
+.art-quote {
+    max-width: 350px;
+    padding: 17px 20px 19px;
+    border: 1px solid rgba(255, 250, 255, 0.58);
+    border-radius: 18px;
+    background: rgba(75, 61, 88, 0.34);
+    box-shadow: 0 8px 24px rgba(45, 34, 56, 0.12);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* Clearly identify an invalid age without relying on colour alone. */
+.form-group input.input-invalid {
+    border: 2px solid #bd5265 !important;
+    background: #fff8f8;
+    box-shadow: 0 0 0 3px rgba(189, 82, 101, 0.12);
+}
+
+.form-group input.input-invalid:focus {
+    outline: 2px solid rgba(189, 82, 101, 0.22);
+    outline-offset: 2px;
+}
+
+.form-error:empty {
+    display: none;
+}
+
+/* Keep all common text and form controls legible in dark mode. */
+body.dark-mode .profile-heading p,
+body.dark-mode .welcome-copy p,
+body.dark-mode .welcome-description,
+body.dark-mode .welcome-point,
+body.dark-mode .welcome-note,
+body.dark-mode .form-group > label,
+body.dark-mode .form-group small,
+body.dark-mode .consent-option,
+body.dark-mode .privacy-explanation,
+body.dark-mode .sidebar-description,
+body.dark-mode .message-author,
+body.dark-mode .report-panel p,
+body.dark-mode .report-panel li,
+body.dark-mode .journal-heading p,
+body.dark-mode .history-empty,
+body.dark-mode .storage-option-content,
+body.dark-mode .storage-option-content strong,
+body.dark-mode .storage-option-content small {
+    color: var(--text-soft);
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .language-group select,
+body.dark-mode .chat-input-area textarea,
+body.dark-mode .chat-input-area input,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #292531;
+    border-color: #63566e;
+    color: #f5eff8;
+    color-scheme: dark;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #b9adbf;
+    opacity: 1;
+}
+
+body.dark-mode select option {
+    background: #302b38;
+    color: #f5eff8;
+}
+
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group select:focus,
+body.dark-mode .language-group select:focus,
+body.dark-mode .chat-input-area textarea:focus {
+    border-color: #b9a4d0;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(185, 164, 208, 0.18);
+}
+
+body.dark-mode .storage-option-content,
+body.dark-mode .history-item,
+body.dark-mode .history-list,
+body.dark-mode .indicator-chip,
+body.dark-mode .session-progress-card,
+body.dark-mode .report-outcome-label {
+    background: #393342;
+    border-color: #63566e;
+    color: #f0e9f5;
+}
+
+body.dark-mode .report-outcome-label {
+    background: #463b53;
+    color: #f0e9f5;
+}
+
+body.dark-mode .secondary-button,
+body.dark-mode .text-button {
+    color: #e6d9f1;
+}
+
+body.dark-mode .form-error {
+    color: #ff9aaa;
+}
+
+body.dark-mode .form-group input.input-invalid {
+    background: #382a32;
+    border-color: #ff8fa1 !important;
+    color: #fff2f4;
+    box-shadow: 0 0 0 3px rgba(255, 143, 161, 0.15);
+}
+
+body.dark-mode .art-quote {
+    color: #fffafd;
+    background: rgba(42, 34, 52, 0.72);
+    border-color: rgba(236, 222, 246, 0.55);
+    text-shadow: 0 2px 8px rgba(20, 14, 27, 0.5);
+}
+
+body.dark-mode .safety-message {
+    background: #49353e;
+    border-color: #785361;
+    color: #ffe5ed;
+}
+
+@media (max-width: 680px) {
+    .art-quote {
+        max-width: min(330px, calc(100% - 48px));
+        padding: 14px 16px 16px;
+        font-size: 21px;
+    }
+}
+
+/* =====================================================
+   14. USER-REPORTED READABILITY FIXES
+   Conversation bubbles, presence label and welcome hero.
+   Keep these overrides last so earlier theme rules cannot
+   make text disappear against pale message backgrounds.
+===================================================== */
+
+/* Both conversation prompts use dark, high-contrast text on their
+   existing light pastel bubbles in either theme. */
+.message-bubble.assistant-bubble,
+.welcome-message .message-bubble.assistant-bubble {
+    background: #eee5f3 !important;
+    color: #382d43 !important;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.message-bubble.user-bubble,
+.user-message .message-bubble.user-bubble {
+    background: #e5eddf !important;
+    color: #344532 !important;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+body.dark-mode .message-bubble.assistant-bubble,
+body.dark-mode .welcome-message .message-bubble.assistant-bubble {
+    background: #eee5f3 !important;
+    color: #382d43 !important;
+}
+
+body.dark-mode .message-bubble.user-bubble,
+body.dark-mode .user-message .message-bubble.user-bubble {
+    background: #e5eddf !important;
+    color: #344532 !important;
+}
+
+/* The small presence label at the upper-right of the conversation card. */
+.conversation-status {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #52684d;
+}
+
+body.dark-mode .conversation-status {
+    color: #d4e5cd;
+}
+
+.conversation-title strong {
+    font-size: 15px;
+}
+
+.conversation-title small {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #62566e;
+}
+
+body.dark-mode .conversation-title small {
+    color: #e0d6e8;
+}
+
+.message-author {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Make the welcome-page feature bullets and supporting note easier to read
+   in both themes, with a little more room between each item. */
+.welcome-description {
+    max-width: 570px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.welcome-points {
+    gap: 17px;
+}
+
+.welcome-point {
+    font-size: 15px;
+    line-height: 1.65;
+    gap: 14px;
+    color: #554b60;
+}
+
+.welcome-point .point-icon {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+}
+
+.welcome-note {
+    max-width: 100%;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #51465f;
+    background: #eee7f2;
+}
+
+body.dark-mode .welcome-description {
+    color: #f0e8f5;
+}
+
+body.dark-mode .welcome-point {
+    color: #eee5f3;
+}
+
+body.dark-mode .welcome-note {
+    color: #f3eaf7;
+    background: #403648;
+    border: 1px solid #766783;
+}
+
+/* Put a stronger, softly translucent backing behind the words drawn
+   over the welcome illustration. This works in light and dark themes. */
+.art-quote {
+    color: #fff !important;
+    background: rgba(48, 37, 60, 0.86) !important;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    border-radius: 20px;
+    padding: 20px 23px 22px;
+    max-width: 350px;
+    font-size: 25px;
+    line-height: 1.42;
+    text-shadow: 0 2px 7px rgba(15, 10, 22, 0.55);
+    box-shadow: 0 10px 28px rgba(35, 25, 45, 0.24);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+}
+
+body.dark-mode .art-quote {
+    color: #fff !important;
+    background: rgba(42, 32, 54, 0.90) !important;
+}
+
+/* Floating labels beside the illustration should not look like tiny captions. */
+.floating-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #493d58;
+    padding: 14px 18px;
+}
+
+@media (max-width: 680px) {
+    .message-bubble.assistant-bubble,
+    .message-bubble.user-bubble {
+        font-size: 17px;
+    }
+
+    .conversation-status {
+        font-size: 12px;
+    }
+
+    .welcome-point {
+        font-size: 15px;
+    }
+
+    .welcome-note {
+        font-size: 14px;
+    }
+
+    .art-quote {
+        max-width: min(350px, calc(100% - 36px));
+        font-size: 21px;
+        padding: 16px 18px 18px;
+    }
+}
+
+
+/* =========================================================
+   TARGETED FOLLOW-UP FIXES (Dec 2026)
+   Only the user-requested report, welcome text, quote and
+   theme-icon visibility are adjusted here.
+========================================================= */
+
+/* Restore the yellow sun / silver moon styling.
+   app.js already switches the displayed symbol (☀ / ☾). */
+.icon-button .theme-icon {
+    display: inline-block;
+    font-size: 24px;
+    line-height: 1;
+    color: #f5bd00 !important;
+    text-shadow: 0 0 8px rgba(245, 189, 0, 0.28);
+}
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+}
+body.dark-mode .icon-button .theme-icon {
+    color: #dce2ee !important;
+    text-shadow: 0 0 8px rgba(220, 226, 238, 0.24);
+}
+
+/* Report page: readable branding and headings in dark mode,
+   with a modest size increase in both themes. */
+.brand-name {
+    font-size: 22px;
+}
+.brand-subtitle {
+    font-size: 12px;
+}
+.report-header .section-kicker {
+    font-size: 15px;
+    line-height: 1.6;
+}
+.report-header h1 {
+    font-size: clamp(30px, 3.2vw, 38px);
+    line-height: 1.2;
+}
+.report-header p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+.report-panel h2 {
+    font-size: 22px;
+    line-height: 1.4;
+}
+.report-panel p,
+.report-panel li {
+    font-size: 16px;
+    line-height: 1.8;
+}
+.report-stat span,
+.report-bar-label,
+.report-bar-value,
+.report-disclaimer {
+    font-size: 15px;
+    line-height: 1.7;
+}
+.report-observation strong {
+    font-size: 16px;
+}
+
+body.dark-mode .brand-name {
+    color: #f5edfc !important;
+}
+body.dark-mode .brand-subtitle,
+body.dark-mode .privacy-indicator {
+    color: #e1d6ec !important;
+}
+body.dark-mode .report-header .section-kicker {
+    color: #ead8fa !important;
+}
+body.dark-mode .report-header h1,
+body.dark-mode .report-panel h2,
+body.dark-mode .report-observation strong {
+    color: #f6effb !important;
+}
+body.dark-mode .report-header p,
+body.dark-mode .report-panel p,
+body.dark-mode .report-panel li,
+body.dark-mode .report-stat span,
+body.dark-mode .report-bar-label,
+body.dark-mode .report-bar-value,
+body.dark-mode .report-disclaimer,
+body.dark-mode .report-observation p {
+    color: #eee6f4 !important;
+}
+body.dark-mode .report-stat {
+    background: #40364b;
+}
+body.dark-mode .report-stat strong {
+    color: #ead7ff;
+}
+body.dark-mode .report-disclaimer {
+    background: #403a48;
+    border-color: #756783;
+}
+
+/* Welcome-page supporting text: a modest increase in both themes. */
+.welcome-description {
+    font-size: 17px;
+    line-height: 1.9;
+}
+.welcome-point {
+    font-size: 16px;
+    line-height: 1.7;
+}
+.welcome-note {
+    font-size: 15px;
+    line-height: 1.75;
+}
+.floating-note {
+    font-size: 14px;
+    line-height: 1.55;
+}
+body.dark-mode .welcome-description {
+    color: #f4edf8 !important;
+}
+body.dark-mode .welcome-point {
+    color: #f2eaf7 !important;
+}
+body.dark-mode .welcome-note {
+    color: #f6eef9 !important;
+}
+
+/* Keep the illustrated quote readable while allowing the artwork
+   to remain visible through its backing. */
+.art-quote {
+    font-size: 28px;
+    line-height: 1.4;
+    background: rgba(48, 37, 60, 0.60) !important;
+    border-color: rgba(255, 255, 255, 0.58) !important;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+body.dark-mode .art-quote {
+    font-size: 28px;
+    background: rgba(42, 32, 54, 0.70) !important;
+}
+
+@media (max-width: 680px) {
+    .report-header h1 {
+        font-size: 30px;
+    }
+    .report-panel h2 {
+        font-size: 20px;
+    }
+    .welcome-description {
+        font-size: 16px;
+    }
+    .welcome-point {
+        font-size: 15px;
+    }
+    .welcome-note {
+        font-size: 14px;
+    }
+    .art-quote {
+        font-size: 23px;
+    }
+}
+
+
+/* Targeted text-visibility correction only:
+   journal section kicker, chat disclaimer, welcome eyebrow,
+   and profile footer. No other component styles are changed. */
+
+/* YOUR PERSONAL SPACE */
+.journal-heading .section-kicker {
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 800;
+    color: #59496a;
+}
+body.dark-mode .journal-heading .section-kicker {
+    color: #f0e4fb !important;
+}
+
+/* A gentle reminder: ... */
+.chat-disclaimer {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #51465d;
+}
+body.dark-mode .chat-disclaimer {
+    color: #eee5f5 !important;
+}
+
+/* YOUR PERSONAL WELL-BEING SPACE */
+.welcome-copy .eyebrow {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #59496a;
+}
+body.dark-mode .welcome-copy .eyebrow {
+    color: #f0e4fb !important;
+}
+
+/* Made with care ♡ for everyday well-being */
+.profile-footer {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #62566e;
+}
+body.dark-mode .profile-footer {
+    color: #e9dff1 !important;
+}

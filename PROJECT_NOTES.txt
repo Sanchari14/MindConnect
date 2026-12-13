@@ -1,0 +1,37 @@
+MINDCONNECT — UPDATED PHD DEMONSTRATION BUILD
+
+Core stack:
+- Flask local web application
+- Ollama local model endpoint: http://localhost:11434/api/chat
+- Model configured: qwen2.5:3b
+- SQLite session and observation storage
+- English and Bengali interface language choices; prompt supports Banglish comprehension
+
+Changes in this build:
+- Gentle Insights receives accumulated themes and merges newly detected themes in the browser, preventing a blank accumulated list from masking new observations.
+- Expanded preliminary phrase indicators for emotional well-being, child safeguarding, bullying, coercion, physical/emotional mistreatment, unwanted touch, neglect, financial/property exploitation, caregiver mistreatment, and toileting/incontinence-related humiliation.
+- Child safeguarding rules recognise brief disclosures such as "driver touches me" and "he touched my belly", avoid asking for further incident details, prioritise safety and an independent safe adult, and vary the follow-up after a second disclosure to reduce repeated wording.
+- Older-adult safeguarding cues cover family/caregiver mistreatment, financial/property pressure, care failures and dignity concerns.
+- Self-harm and harm-to-others alerts are prioritised ahead of routine safeguarding replies.
+- Conversational prompt asks for continuity, one useful question at a time, less repeated phrasing, positive-emotion recognition and response to emotion changes.
+- Report logic re-scans the complete user transcript so a short safeguarding disclosure can be included even if an earlier live observation was missed. Regression tests check that a short disclosure produces a safeguarding report.
+- Added data/scenario_dataset.json with 100+ illustrative utterances and regression tests in tests/test_analyzer.py.
+
+Preserved:
+- templates/index.html
+- static/style.css
+- Existing layout, lavender visual design, buttons and age-adaptive UI
+
+Run:
+1. Create a virtual environment: python -m venv .venv
+2. Activate it in PowerShell: .\.venv\Scripts\Activate.ps1
+3. Install: python -m pip install -r requirements.txt
+4. Start Ollama/model: ollama run qwen2.5:3b
+5. Start app: python app.py
+6. Open http://127.0.0.1:5000
+
+Regression checks:
+python tests/test_analyzer.py
+
+Research boundary:
+This is an experimental non-diagnostic prototype. Phrase detection is not clinical screening validation and cannot prove abuse or a mental-health condition. It may miss indirect language and may flag benign statements. A safeguarding concern requires appropriate human review. Never use it as an emergency service or as a substitute for professional or statutory safeguarding processes.
